@@ -1,16 +1,12 @@
+# Práctica 8 — Arquitectura MVC y autenticación con JWT
 
-# Práctica 7 - API REST de productos con MongoDB
+API REST de productos desarrollada con Node.js, Express y MongoDB, utilizando la arquitectura MVC y autenticación mediante JSON Web Token (JWT).
 
 ## Autor
 
-- Miguel Ángel Zaiter Balbuena
+- Miguel Zaiter
 - Matrícula: 2025-0928
 - Asignatura: Programación Web
-- ITLA
-
-## Descripción
-
-API REST desarrollada con Node.js, Express y Mongoose para gestionar productos mediante operaciones CRUD, utilizando MongoDB como base de datos persistente.
 
 ## Tecnologías utilizadas
 
@@ -19,81 +15,59 @@ API REST desarrollada con Node.js, Express y Mongoose para gestionar productos m
 - MongoDB Atlas
 - Mongoose
 - dotenv
+- bcryptjs
+- jsonwebtoken
 - Postman
 - Git y GitHub
 
-## Cómo ejecutar
+## Funcionalidades
 
-### 1. Instalar las dependencias
-
-```bash
-npm install
-```
-
-### 2. Configurar las variables de entorno
-
-Crear un archivo `.env` en la raíz del proyecto con las siguientes variables:
-
-```env
-MONGODB_URI=tu_cadena_de_conexion_a_mongodb
-PORT=3000
-```
-
-### 3. Iniciar el servidor
-
-```bash
-npm run dev
-```
-
-El servidor corre en http://localhost:3000
+- Arquitectura MVC.
+- Registro de usuarios.
+- Protección de contraseñas mediante bcrypt.
+- Inicio de sesión con generación de JWT.
+- Tokens con expiración de una hora.
+- Middleware de autenticación.
+- Operaciones CRUD de productos.
+- Validación de datos y manejo de errores.
 
 ## Endpoints
 
-| Método | Ruta | Descripción | Estado |
-| --- | --- | --- | --- |
-| GET | /productos | Listar todos los productos | Implementado |
-| GET | /productos/:id | Obtener un producto por ID | Implementado |
-| POST | /productos | Crear un producto | Implementado |
-| PUT | /productos/:id | Actualizar un producto | Implementado |
-| DELETE | /productos/:id | Eliminar un producto | Implementado |
+| Método | Ruta | Descripción | Acceso |
+|---|---|---|---|
+| POST | /auth/registro | Registrar usuario | Público |
+| POST | /auth/login | Iniciar sesión | Público |
+| GET | /productos | Listar productos | Público |
+| GET | /productos/:id | Obtener producto por ID | Público |
+| POST | /productos | Crear producto | Requiere JWT |
+| PUT | /productos/:id | Actualizar producto | Requiere JWT |
+| DELETE | /productos/:id | Eliminar producto | Requiere JWT |
 
-## Ejemplo de producto
+## Instalación y ejecución
 
-```json
-{
-    "nombre": "Teclado ",
-    "descripcion": "Teclado RGB",
-    "precio": 2500
-}
-```
+1. Clonar el repositorio.
+2. Instalar las dependencias con `npm install`.
+3. Crear un archivo `.env` en la raíz del proyecto.
+4. Configurar las variables de entorno:
 
-## Códigos de respuesta HTTP
+   - `MONGODB_URI`: cadena de conexión a MongoDB.
+   - `PORT`: puerto del servidor.
+   - `JWT_SECRET`: clave secreta para firmar los tokens.
 
-- 200 OK: Operación realizada correctamente.
-- 201 Created: Producto creado correctamente.
-- 400 Bad Request: Datos o identificador inválidos.
-- 404 Not Found: Producto no encontrado.
-- 500 Internal Server Error: Error interno del servidor.
+5. Ejecutar `npm run dev` para iniciar el servidor en modo desarrollo o `npm start` para iniciarlo normalmente.
 
-## Persistencia de datos
+## Autenticación
 
-Los productos se almacenan en MongoDB Atlas, en la base de datos `tienda` y la colección `productos`, permitiendo conservar la información después de reiniciar el servidor.
+Para acceder a las rutas protegidas, el usuario debe registrarse e iniciar sesión para obtener un token JWT.
 
-## Metodología Git Flow
+El token debe enviarse en el encabezado Authorization con el formato:
 
-Para el desarrollo del proyecto se utilizaron las siguientes ramas:
+`Authorization: Bearer TU_TOKEN`
 
-- `main`: Versión final del proyecto.
-- `qa`: Entorno de pruebas.
-- `developer`: Integración de funcionalidades.
-- `feature/*`: Desarrollo individual de funcionalidades.
+## Seguridad
 
-Flujo de integración:
+Las contraseñas se almacenan mediante hashes generados con bcryptjs. La clave secreta JWT y las credenciales de MongoDB se mantienen en variables de entorno y no se incluyen en el repositorio.
 
-`feature → developer → qa → main`
+## Metodología de desarrollo
 
-## Pruebas
-
-Las operaciones CRUD, las validaciones, los códigos de respuesta HTTP y la persistencia de datos fueron comprobados mediante Postman.
-
-
+Se utilizó Git Flow para organizar el desarrollo mediante ramas feature y las ramas developer, qa y main.

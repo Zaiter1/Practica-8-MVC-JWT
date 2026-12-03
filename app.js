@@ -10,6 +10,9 @@ const mongoose = require('mongoose')
 //importa las rutas del producto 
 const productoRoutes=require('./routes/productoRoutes')
 
+//importa las rutas de autenticacion
+const authRoutes = require('./routes/authRoutes')
+
 //crea una instancia de express
 const app = express()
 
@@ -18,6 +21,9 @@ app.use(express.json())
 
 //monta las rutas del producto 
 app.use('/productos', productoRoutes)
+
+//monta las rutas de autenticacion
+app.use('/auth', authRoutes)
 
 //funcion para conectar a mongodb
 async function conectarMongoDb(){

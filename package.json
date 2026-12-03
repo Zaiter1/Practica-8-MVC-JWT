@@ -1,7 +1,7 @@
 {
-  "name": "practica-6-api-productos",
+  "name": "practica-8-mvc-jwt",
   "version": "1.0.0",
-  "description": "Práctica 6 - API REST de productos con Express (completar POST, PUT y DELETE)",
+  "description": "API REST de productos con arquitectura MVC, MongoDB y autenticacion JWT",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

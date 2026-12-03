@@ -16,6 +16,9 @@ const {
 
 }= require('../controllers/productoController')
 
+//importa el middleware de autenticacion
+const verificarToken = require('../middlewares/auth')
+
 //GET - todos los productos
 router.get('/',listarProductos)
 
@@ -23,13 +26,13 @@ router.get('/',listarProductos)
 router.get('/:id',obtenerProducto)
 
 //POST - crear producto 
-router.post('/',crearProducto)
+router.post('/',verificarToken,crearProducto)
 
 //PUT - actualizar producto 
-router.put('/:id',actualizarProducto)
+router.put('/:id',verificarToken,actualizarProducto)
 
 //DELETE- eliminar producto 
-router.delete('/:id',eliminarProducto)
+router.delete('/:id',verificarToken,eliminarProducto)
 
 
 //se exporta el router para usarlo en app.js

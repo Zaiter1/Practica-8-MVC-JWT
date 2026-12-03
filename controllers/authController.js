@@ -3,6 +3,7 @@
 //importa bcrypt y el modelo de usuario
 const bcrypt = require('bcryptjs')
 const Usuario = require('../models/Usuario')
+const jwt = require('jsonwebtoken')
 
 //funcion para registrar un usuario
 const registrarUsuario = async (req, res) => {
@@ -71,7 +72,76 @@ const registrarUsuario = async (req, res) => {
     }
 }
 
+//funcion para iniciar sesion
+const iniciarSesion = async (req, res) => {
+
+    try {
+
+        //obtiene las credenciales enviadas por el usuario
+        const { email, password } = req.body
+
+        //valida los campos obligatorios
+        if (!email || !password) {
+            return res.status(400).json({
+                mensaje: 'Todos los campos son obligatorios'
+            })
+        }
+
+        //busca el usuario por su correo
+        const usuario = await Usuario.findOne({ email })
+
+        //verifica si el usuario existe
+        if (!usuario) {
+            return res.status(401).json({
+                mensaje: 'Credenciales invalidas'
+            })
+        }
+
+        //compara la contraseña ingresada con el hash almacenado
+        const passwordValida = await bcrypt.compare(
+            password,
+            usuario.password
+        )
+
+        //verifica si la contraseña es correcta
+        if (!passwordValida) {
+            return res.status(401).json({
+                mensaje: 'Credenciales invalidas'
+            })
+        }
+
+        //genera un token jwt con una duracion de una hora
+        const token = jwt.sign(
+            { id: usuario._id },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        )
+
+        //devuelve el token y los datos del usuario sin contraseña
+        res.status(200).json({
+            mensaje: 'Login exitoso',
+            token,
+            usuario: {
+                _id: usuario._id,
+                nombre: usuario.nombre,
+                email: usuario.email
+            }
+        })
+
+    } catch (error) {
+        
+        //muestra el error en la terminal
+        console.error('Error al iniciar sesion:', error.message)
+        
+        //controla errores internos del servidor
+        res.status(500).json({
+            mensaje: 'Error al iniciar sesion'
+        })
+    }
+}
+
 //exporta las funciones del controlador
 module.exports = {
-    registrarUsuario
+    registrarUsuario,
+    iniciarSesion
 }

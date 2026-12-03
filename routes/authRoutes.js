@@ -6,11 +6,17 @@ const express = require('express')
 //crea una instancia del router
 const router = express.Router()
 
-//importa la funcion del controlador de autenticacion
-const { registrarUsuario } = require('../controllers/authController')
+//importa las funciones del controlador de autenticacion
+const {
+    registrarUsuario,
+    iniciarSesion
+} = require('../controllers/authController')
 
 //POST - registrar un usuario
 router.post('/registro', registrarUsuario)
+
+//POST - iniciar sesion
+router.post('/login', iniciarSesion)
 
 //exporta el router
 module.exports = router
